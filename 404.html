@@ -2,22 +2,292 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PHINDER — Очистка галереи свайпами за пару минут</title>
     <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      name="description"
+      content="Удаляйте лишние фото, дубли, мемы и скриншоты одним свайпом. 100% локально на вашем Android-устройстве. Установка за 10 секунд (~1 МБ)."
     />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#F4F4F1" />
-    <title>PHINDER</title>
+    <meta name="theme-color" content="#1C2230" />
+
+    <!-- Open Graph / Telegram / WhatsApp Rich Preview Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PHINDER" />
+    <meta property="og:title" content="PHINDER — Очистка фото свайпами за пару минут" />
+    <meta
+      property="og:description"
+      content="Освободите память на телефоне без облаков и регистрации: свайп влево — удалить, вправо — оставить. Установите APK (~1 МБ) или откройте Telegram-бота."
+    />
+    <meta property="og:url" content="https://bannyhedgehog.github.io/PHINDER/" />
+    <meta property="og:image" content="https://bannyhedgehog.github.io/PHINDER/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PHINDER — Очистка фото свайпами" />
+    <meta name="twitter:description" content="Удаляйте лишние фото, скриншоты и дубликаты за пару минут. 100% локально на Android." />
+    <meta name="twitter:image" content="https://bannyhedgehog.github.io/PHINDER/og-card.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <link rel="apple-touch-icon" href="./icon.svg" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-D5DLO_Rs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B3OBqvJT.css">
+    <style>
+      :root {
+        --bg: #1c2230;
+        --bg-2: #242c3d;
+        --ink: #f4f7fb;
+        --muted: #9aa7bd;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.16);
+        --green: #34d399;
+        --red: #f87171;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.2), transparent 44%),
+          radial-gradient(circle at 86% 24%, rgba(139, 92, 246, 0.24), transparent 48%),
+          linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 28px 18px 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 0.22em;
+      }
+      .pill {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        color: var(--green);
+      }
+      .hero {
+        padding: 22px 20px;
+        border-radius: 26px;
+        background: var(--glass);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+      .hero-banner {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 1px solid var(--glass-border);
+        margin-bottom: 16px;
+        display: block;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 27px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 18px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        width: 100%;
+        min-height: 52px;
+        padding: 13px 18px;
+        border-radius: 16px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 120ms ease;
+      }
+      .btn:active {
+        transform: scale(0.985);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 55%, #10b981 100%);
+        color: #ffffff;
+        box-shadow: 0 12px 28px rgba(99, 102, 241, 0.36);
+      }
+      .btn-tg {
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #e0f2fe;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .feat {
+        padding: 14px;
+        border-radius: 18px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+      }
+      .feat strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .feat span {
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .steps {
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .steps strong {
+        color: var(--ink);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .dl-screen {
+        display: none;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      body.is-dl .landing-only {
+        display: none;
+      }
+      body.is-dl .dl-screen {
+        display: block;
+      }
+      .foot {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <main class="wrap">
+      <div class="brand-row">
+        <span class="brand">PHINDER</span>
+        <span class="pill">Android APK · ~1 МБ</span>
+      </div>
+
+      <section class="hero landing-only">
+        <img class="hero-banner" src="./og-card.jpg" alt="PHINDER — очистка галереи свайпами" />
+        <h1>Разберите галерею за пару минут</h1>
+        <p class="lead">
+          Свайп влево — удалить, вправо — оставить. Умная сортировка находит дубликаты, скриншоты, серии и лишнее из мессенджеров 100% локально прямо на телефоне.
+        </p>
+
+        <div class="actions">
+          <a
+            id="apk-btn"
+            class="btn btn-primary"
+            href="https://github.com/bannyhedgehog/PHINDER/releases/latest/download/PHINDER-android.apk"
+          >
+            Скачать PHINDER для Android (APK)
+          </a>
+          <a
+            class="btn btn-tg"
+            href="https://t.me/PhinderCleanerBot?start=web"
+            rel="noopener noreferrer"
+          >
+            Открыть в Telegram-боте
+          </a>
+        </div>
+      </section>
+
+      <section class="grid landing-only">
+        <div class="feat">
+          <strong>100% на устройстве</strong>
+          <span>Фото никогда не отправляются на сервер. Работает даже без интернета.</span>
+        </div>
+        <div class="feat">
+          <strong>Автообновления</strong>
+          <span>Свежие сборки прилетают прямо поверх старой без потери настроек.</span>
+        </div>
+        <div class="feat">
+          <strong>Удаление пачкой</strong>
+          <span>Каждые 10 свайпов проверяйте отмеченное перед удалением.</span>
+        </div>
+        <div class="feat">
+          <strong>Telegram Plus</strong>
+          <span>Отключите рекламу и лимит на день прямо через Telegram Stars (99 ₽/мес).</span>
+        </div>
+      </section>
+
+      <section class="steps landing-only">
+        <strong>Как установить на Android за 10 секунд:</strong>
+        1. Нажмите «Скачать PHINDER для Android (APK)» и откройте скачанный файл.<br />
+        2. Разрешите установку из браузера и при первом запуске дайте постоянный доступ к фото и видео.
+      </section>
+
+      <section class="hero dl-screen">
+        <h1>Загружаем PHINDER.apk…</h1>
+        <p class="lead">
+          Если загрузка не началась автоматически, нажмите кнопку ниже. Окно закроется само.
+        </p>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/bannyhedgehog/PHINDER/releases/latest/download/PHINDER-android.apk"
+        >
+          Скачать APK вручную
+        </a>
+      </section>
+
+      <footer class="foot">PHINDER · 100% локально на устройстве · Без загрузки фото в сеть</footer>
+    </main>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('dl') === '1' || params.get('from') === 'bot') {
+          document.body.classList.add('is-dl');
+          var apkUrl =
+            'https://github.com/bannyhedgehog/PHINDER/releases/latest/download/PHINDER-android.apk';
+          var a = document.createElement('a');
+          a.href = apkUrl;
+          a.download = 'PHINDER-android.apk';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            try {
+              window.close();
+            } catch (e) {}
+          }, 1200);
+        }
+      })();
+    </script>
   </body>
 </html>
