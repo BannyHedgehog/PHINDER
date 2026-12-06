@@ -1,19 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1C1C1E" />
-      <stop offset="100%" stop-color="#0A84FF" />
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#E5E5EA" />
-    </linearGradient>
+    <pattern
+      id="swissGrid"
+      width="64"
+      height="64"
+      patternUnits="userSpaceOnUse"
+      patternTransform="translate(256 256) rotate(45)"
+    >
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#E4E7EC" stroke-width="2" />
+    </pattern>
   </defs>
-  <rect width="120" height="120" rx="28" fill="url(#bg)" />
-  <rect x="26" y="28" width="54" height="66" rx="12" fill="rgba(255,255,255,0.28)" transform="rotate(-10 53 61)" />
-  <rect x="38" y="24" width="56" height="68" rx="12" fill="url(#card)" transform="rotate(6 66 58)" />
-  <circle cx="56" cy="48" r="7" fill="#0A84FF" opacity="0.85" />
-  <path d="M44 76 L58 60 L69 70 L78 61 L88 76 Z" fill="#30D158" opacity="0.9" />
-  <circle cx="86" cy="82" r="14" fill="#FF453A" />
-  <path d="M81 77 L91 87 M91 77 L81 87" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Crisp off-white background with subtle 45° Swiss architectural grid -->
+  <rect width="512" height="512" fill="#F3F4F6" />
+  <rect width="512" height="512" fill="url(#swissGrid)" />
+
+  <!-- Back photo card tilted left (-12°) -->
+  <g transform="translate(230 260) rotate(-12)">
+    <path
+      d="M -56,-102 H 56 Q 82,-102 82,-76 V 76 Q 82,102 56,102 H -56 Q -82,102 -82,76 V -76 Q -82,-102 -56,-102 Z"
+      fill="#B6DCFC"
+    />
+  </g>
+
+  <!-- Front photo card tilted right (+8°) with minimalist negative-space sun & peaks -->
+  <g transform="translate(278 252) rotate(8)">
+    <path
+      d="M -56,-102 H 56 Q 82,-102 82,-76 V 76 Q 82,102 56,102 H -56 Q -82,102 -82,76 V -76 Q -82,-102 -56,-102 Z"
+      fill="#4DA8F6"
+    />
+    <path
+      d="M -48,-36 A 20,20 0 1,0 -8,-36 A 20,20 0 1,0 -48,-36 Z"
+      fill="#F3F4F6"
+    />
+    <path
+      d="M -58,64 L -16,-2 L 10,34 L 32,10 L 58,64 Z"
+      fill="#F3F4F6"
+    />
+  </g>
 </svg>
