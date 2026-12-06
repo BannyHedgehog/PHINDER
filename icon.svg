@@ -1,41 +1,137 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <pattern
-      id="swissGrid"
-      width="64"
-      height="64"
-      patternUnits="userSpaceOnUse"
-      patternTransform="translate(256 256) rotate(45)"
-    >
-      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#E4E7EC" stroke-width="2" />
-    </pattern>
+    <!-- Calm matte dark slate background matching app surface (#1C2230) -->
+    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151B27" />
+      <stop offset="100%" stop-color="#1C2230" />
+    </linearGradient>
+
+    <!-- Back card deep violet-to-blue gradient -->
+    <linearGradient id="backCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.90" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.92" />
+    </linearGradient>
+
+    <!-- Front card signature PHINDER diagonal gradient: Electric Blue -> Violet -> Emerald -->
+    <linearGradient id="frontCardGrad" x1="6%" y1="6%" x2="94%" y2="96%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Subtle top-left glass specular sheen on front card -->
+    <linearGradient id="cardSheen" x1="0%" y1="0%" x2="80%" y2="80%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Card & P drop shadows -->
+    <filter id="cardShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050811" flood-opacity="0.52" />
+    </filter>
+    <filter id="pShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B1024" flood-opacity="0.34" />
+    </filter>
+
+    <!-- Folded Frosted-Glass P Gradients (matching reference media_1796555819286_aa68804f.png) -->
+    <!-- Layer 1: Lower stem foot -->
+    <linearGradient id="pFootGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" />
+      <stop offset="55%" stop-color="#E2ECFF" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.66" />
+    </linearGradient>
+    <!-- Layer 2: Upper solid D-bowl -->
+    <linearGradient id="pBowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.56" />
+      <stop offset="48%" stop-color="#E0F2FE" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.60" />
+    </linearGradient>
+    <!-- Curved refraction sweep inside D-bowl -->
+    <linearGradient id="pRefractGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+    <!-- Layer 3: Left diagonal folded glass flap -->
+    <linearGradient id="pFlapGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94" />
+      <stop offset="58%" stop-color="#EEF5FF" stop-opacity="0.80" />
+      <stop offset="100%" stop-color="#DCEBFF" stop-opacity="0.72" />
+    </linearGradient>
+
+    <clipPath id="frontCardClip">
+      <rect x="-103" y="-127" width="206" height="254" rx="40" />
+    </clipPath>
+    <clipPath id="pOuterClip">
+      <path d="M -43,-76 L 8,-76 C 39.5,-76 61,-53.5 61,-23 C 61,7.5 39.5,30 8,30 L -12,30 L -12,61 C -12,69.3 -18.7,76 -27,76 L -43,76 C -51.3,76 -58,69.3 -58,61 L -58,-61 C -58,-69.3 -51.3,-76 -43,-76 Z" />
+    </clipPath>
   </defs>
 
-  <!-- Crisp off-white background with subtle 45° Swiss architectural grid -->
-  <rect width="512" height="512" fill="#F3F4F6" />
-  <rect width="512" height="512" fill="url(#swissGrid)" />
+  <!-- Twilight Backdrop -->
+  <rect width="512" height="512" fill="url(#bgBase)" />
 
-  <!-- Back photo card tilted left (-12°) -->
-  <g transform="translate(230 260) rotate(-12)">
-    <path
-      d="M -56,-102 H 56 Q 82,-102 82,-76 V 76 Q 82,102 56,102 H -56 Q -82,102 -82,76 V -76 Q -82,-102 -56,-102 Z"
-      fill="#B6DCFC"
-    />
+  <!-- Back Photo Card (-13° tilt) -->
+  <g transform="translate(214 268) rotate(-13)" filter="url(#cardShadow)">
+    <rect x="-98" y="-122" width="196" height="244" rx="38" fill="url(#backCardGrad)" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2.5" />
   </g>
 
-  <!-- Front photo card tilted right (+8°) with minimalist negative-space sun & peaks -->
-  <g transform="translate(278 252) rotate(8)">
-    <path
-      d="M -56,-102 H 56 Q 82,-102 82,-76 V 76 Q 82,102 56,102 H -56 Q -82,102 -82,76 V -76 Q -82,-102 -56,-102 Z"
-      fill="#4DA8F6"
-    />
-    <path
-      d="M -48,-36 A 20,20 0 1,0 -8,-36 A 20,20 0 1,0 -48,-36 Z"
-      fill="#F3F4F6"
-    />
-    <path
-      d="M -58,64 L -16,-2 L 10,34 L 32,10 L 58,64 Z"
-      fill="#F3F4F6"
-    />
+  <!-- Front Photo Card (+7° tilt) with Signature Gradient & Folded Frosted-Glass Letter P -->
+  <g transform="translate(274 252) rotate(7)">
+    <g filter="url(#cardShadow)">
+      <rect x="-103" y="-127" width="206" height="254" rx="40" fill="url(#frontCardGrad)" />
+    </g>
+
+    <!-- Inside front card: subtle mountain horizon & glass sheen -->
+    <g clip-path="url(#frontCardClip)">
+      <rect x="-103" y="-127" width="206" height="254" fill="url(#cardSheen)" />
+      <path d="M -112,136 L -48,48 L -4,94 L 46,32 L 116,136 Z" fill="#0B1220" fill-opacity="0.16" />
+      <path d="M -112,136 L -20,76 L 34,114 L 116,66 L 116,136 Z" fill="#0B1220" fill-opacity="0.12" />
+    </g>
+
+    <!-- Rim highlight -->
+    <rect x="-103" y="-127" width="206" height="254" rx="40" fill="none" stroke="#FFFFFF" stroke-opacity="0.50" stroke-width="3" />
+
+    <!-- Folded Frosted-Glass Letter P (exact reference silhouette: solid D-bowl, diagonal flap, horizontal foot seam) -->
+    <g transform="translate(0 2)" filter="url(#pShadow)">
+      <g clip-path="url(#pOuterClip)">
+        <!-- Layer 1: Lower translucent stem foot (y = 30..76) -->
+        <rect x="-58" y="30" width="46" height="46" fill="url(#pFootGrad)" />
+
+        <!-- Layer 2: Upper solid D-bowl (y = -76..30, no cutout hole) -->
+        <path d="M -58,-76 L 64,-76 L 64,30 L -58,30 Z" fill="url(#pBowlGrad)" />
+
+        <!-- Curved glass refraction sweep inside the upper-right bowl -->
+        <path d="M -4,-76 C 16,-48 16,-8 -14,30 L 64,30 L 64,-76 Z" fill="url(#pRefractGrad)" />
+
+        <!-- Layer 3: Left diagonal folded glass flap (-58..-12, diagonal bend down from top-left) -->
+        <path
+          d="M -58,-76 L -44,-76 L -15,-38 Q -12,-34 -12,-28 L -12,30 L -58,30 Z"
+          fill="url(#pFlapGrad)"
+        />
+
+        <!-- Diagonal fold highlight crease -->
+        <path
+          d="M -45,-76 L -15,-38 Q -12,-34 -12,-28 L -12,30"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-opacity="0.86"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+
+        <!-- Horizontal bowl-over-stem overlap highlight seam at y = 30 -->
+        <line x1="-58" y1="30" x2="-12" y2="30" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="1.8" />
+      </g>
+
+      <!-- Crisp outer glass rim stroke around unified P silhouette -->
+      <path
+        d="M -43,-76 L 8,-76 C 39.5,-76 61,-53.5 61,-23 C 61,7.5 39.5,30 8,30 L -12,30 L -12,61 C -12,69.3 -18.7,76 -27,76 L -43,76 C -51.3,76 -58,69.3 -58,61 L -58,-61 C -58,-69.3 -51.3,-76 -43,-76 Z"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-opacity="0.78"
+        stroke-width="2.4"
+      />
+    </g>
   </g>
 </svg>
